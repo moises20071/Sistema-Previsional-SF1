@@ -5,31 +5,53 @@
 ## Requisitos funcionales
 
 RF-01: Registro, autenticación y gestión de sesiones de usuarios empleadores o afiliados a cuentas CCI o CPP.
+
 RF-02: Recepción y validación de aportes obligatorios mediante planillas de cotización de empleadores o aportes de trabajadores independientes en la cuenta CCI o CPP correspondiente.
+
 RF-03: Recepción y validación de aportes voluntarios o de trabajadores independientes en cuentas CCI o CPP según corresponda.
+
 RF-04: Control de mora y rezagos en los aportes para ambos tipos de cuenta.
+
 RF-05: Conversión automática de aportes a cuotas de multifondos para CCI o al fondo único colectivo para CPP.
+
 RF-06: Deducciones a los aportes por comisiones.
+
 RF-07: Gestión de traspasos de cuotas entre multifondos CCI.
+
 RF-08: Cálculo automático y diario del precio cuota de cada multifondo al cierre de mercado para los usuarios con CCI.
+
 RF-09: Administración del fondo único colectivo para usuarios con CPP.
+
 RF-10: Gestión sobre límites normativos para evitar sanciones.
+
 RF-11: Registro y validación de derechohabientes de los usuarios.
+
 RF-12: Procesamiento de expedientes por retiro anticipado, vejez (jubilación ordinaria), fallecimiento (sobrevivencia: viudez y orfandad) o invalidez.
+
 RF-13: Administración de subsidios por maternidad, incapacidad temporal o préstamos exclusivos de usuarios con CPP.
+
 RF-14: Proyección y comparación de retiros programados vs. rentas vitalicias según modalidad y atributos del usuario.
+
 RF-15: Liquidación mensual de pensiones con descuentos de ley.
+
 RF-16: Alerta de mora hacia empleadores de trabajadores dependientes (usuarios de CCI) y directamente a trabajadores independientes.
+
 RF-17: El traspaso de cuotas entre multifondos CCI se realiza al cuarto día desde la confirmación de la operación, liquidado al valor de ese día.
+
 RF-18: El cierre del mercado se sincronizará con el cierre de NYSE.
+
 RF-19: Procesamiento actuarial mediante un motor de cálculo que utilice las tablas biométricas oficiales para generar proyecciones de retiro vs. renta y liquidaciones mensuales.
 
 ## No funcionales:
 
 RNF-01: Precisión a 6 decimales del valor cuota.
+
 RNF-02: Uso obligatorio de las tablas biométricas oficiales vigentes (por edad y sexo) dentro del motor de cálculo actuarial.
+
 RNF-03: Registro de auditoría trazable de toda operación realizada en el sistema (usuario/proceso, fecha y hora, y cambios efectuados).
+
 RNF-04: El sistema debe mantener una estructura dividida en capas que facilite el mantenimiento.
+
 RNF-05: El sistema incorporará un modelo de RBAC0 para integridad y seguridad.
 
 # Historias de usuarios
