@@ -16,8 +16,8 @@ Sistema previsional y financiero para administradoras de fondos de jubilación o
 - Verificación de que la composición de activos de cada multifondo no viole los límites regulatorios de inversión por emisor o instrumento.
 
 ### 3. Expedientes de Otorgamiento de Beneficio
-- Procesamiento de expedientes por jubilación ordinaria, retiro anticipado o pensión por viudez/orfandad.
-- Consolidación del grupo familiar de beneficiarios con derecho a pensión (cónyuge, hijos menores o con discapacidad).
+- Procesamiento de expedientes por retiro anticipado, vejez (jubilación ordinaria), invalidez o fallecimiento (pensión de sobrevivencia: viudez y orfandad).
+- Consolidación de los derechohabientes (beneficiarios previsionales con derecho a pensión: cónyuge, hijos menores o con discapacidad).
 - Asociación de expectativas de vida según **tablas de mortalidad oficiales** diferenciadas por sexo y edad.
 
 ### 4. Motor Actuarial y Liquidación de Pensiones
