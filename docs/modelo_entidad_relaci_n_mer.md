@@ -12,28 +12,31 @@
 ## 1. Entidades
 
 ### 1. `usuario` (EF)
+* **Nota de dominio:** El atributo escalar `rol` y el contexto de sesión (`CCI`, `CPP`, `EMPLEADOR`) actúan como control de acceso inicial hasta su normalización mediante el modelo RBAC0 (`[ALTA-06]`).
 * **Clave Primaria (PK):** `id_usuario`
 * **Claves Foráneas (FK):** *Ninguna*
 * **Atributos:** `nombre`, `apellido`, `correo`, `clave_hash`, `rol`
 
 ### 2. `cuenta_afiliado` (EF)
+* **Nota de dominio:** Cada cuenta pertenece a un único régimen (`CCI` o `CPP`), mutuamente excluyente; el equivalente monetario en CCI se calcula dinámicamente como `saldo_cuotas * valor_cuota_vigente`.
 * **Clave Primaria (PK):** `id_cuenta_afiliado`
 * **Claves Foráneas (FK):**
   * `id_usuario` → `usuario(id_usuario)`
-* **Atributos:** `regimen`, `saldo_cuotas`, `saldo_monetario`, `cedula`, `fecha_nacimiento`, `sexo`
+* **Atributos:** `regimen`, `saldo_cuotas`, `cedula`, `fecha_nacimiento`, `sexo`
 
 ### 3. `cuenta_empleador` (EF)
 * **Clave Primaria (PK):** `id_cuenta_empleador`
 * **Claves Foráneas (FK):**
   * `id_usuario` → `usuario(id_usuario)`
-* **Atributos:** `cedula`, `rif`
+* **Atributos:** `razon_social`, `rif`, `cedula` *(nullable)*
 
 ### 4. `relacion_laboral` (ED)
+* **Nota de dominio:** Respalda la validación de vínculo laboral vigente en `RF-02` / `HU-03` al procesar planillas de cotización de trabajadores dependientes.
 * **Clave Primaria Compuesta (PK):** `id_cuenta_afiliado`, `id_cuenta_empleador`, `fecha_ingreso`
 * **Claves Foráneas (FK):**
   * `id_cuenta_afiliado` → `cuenta_afiliado(id_cuenta_afiliado)`
   * `id_cuenta_empleador` → `cuenta_empleador(id_cuenta_empleador)`
-* **Atributos:** `fecha_fin`, `estado`
+* **Atributos:** `fecha_fin` *(nullable)*, `estado`
 
 ### 5. `beneficiario_previsional` (ED)
 * **Nota de dominio:** Representa a los **derechohabientes** del afiliado descritos en el SRS/HU/CU.
@@ -46,7 +49,7 @@
 * **Clave Primaria (PK):** `id_planilla`
 * **Claves Foráneas (FK):**
   * `id_cuenta_empleador` → `cuenta_empleador(id_cuenta_empleador)`
-* **Atributos:** `periodo`, `fecha_entrega`
+* **Atributos:** `periodo`, `fecha_entrega`, `monto_total`, `estado`
 
 ### 7. `detalle_planilla` (ED)
 * **Clave Primaria (PK):** `id_detalles`
@@ -62,10 +65,11 @@
 * **Atributos:** `fecha`, `tipo`, `estado`
 
 ### 9. `aporte` (ED)
+* **Nota de dominio:** `id_usuario` identifica al usuario operador/iniciador que registra el aporte; es `nullable` cuando el registro proviene de un proceso automático o conciliación batch.
 * **Clave Primaria (PK):** `id_aporte`
 * **Claves Foráneas (FK):**
   * `id_movimiento` → `registro_movimiento(id_movimiento)`
-  * `id_usuario` → `usuario(id_usuario)`
+  * `id_usuario` *(nullable)* → `usuario(id_usuario)`
 * **Atributos:** `tipo`, `fecha_recepcion`, `monto_bruto`, `monto_comision`, `monto_mora`, `monto_neto`
 
 ### 10. `traspaso_cuota` (ED)
@@ -120,13 +124,13 @@
 | :--- | :---: | :--- | :--- |
 | `usuario` | `1` — `0..1` | `cuenta_afiliado` | Un usuario puede tener una cuenta de afiliado |
 | `usuario` | `1` — `0..1` | `cuenta_empleador` | Un usuario puede tener una cuenta de empleador |
-| `usuario` | `1` — `N` | `aporte` | Usuario asociado al registro de aportes |
+| `usuario` | `1` — `0..N` | `aporte` | Usuario operador/iniciador del registro de aporte (FK opcional para procesos automáticos) |
 | `usuario` | `1` — `0..N` | `registro_sistema` | Registro de auditoría/eventos (FK opcional) |
 | `cuenta_afiliado` | `1` — `0..N` | `relacion_laboral` | Historial laboral del afiliado |
 | `cuenta_empleador` | `1` — `0..N` | `relacion_laboral` | Historial laboral del empleador |
 | `cuenta_empleador` | `1` — `N` | `planilla_cotizacion` | Planillas presentadas por el empleador |
 | `planilla_cotizacion` | `1` — `N` | `detalle_planilla` | Líneas de detalle de la planilla |
-| `cuenta_afiliado` | `1` — `N` | `detalle_planilla` | Afiliado asociado al detalle (FK opcional) |
+| `cuenta_afiliado` | `0..1` — `0..N` | `detalle_planilla` | Afiliado asociado al detalle (FK opcional para rezagos o líneas no identificadas) |
 | `cuenta_afiliado` | `1` — `0..N` | `beneficiario_previsional` | Derechohabientes (beneficiarios previsionales) registrados por el afiliado |
 | `cuenta_afiliado` | `1` — `N` | `registro_movimiento` | Movimientos asociados a la cuenta |
 | `registro_movimiento` | `1` — `1` | `aporte` | Especialización/detalle de movimiento de aporte |
