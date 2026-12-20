@@ -6,7 +6,7 @@
 
 RF-01: Registro, autenticación y gestión de sesiones de usuarios empleadores o afiliados a cuentas CCI o CPP.
 
-RF-02: Recepción y validación de aportes obligatorios mediante planillas de cotización de empleadores (verificando el vínculo laboral vigente en `relacion_laboral`) o aportes de trabajadores independientes en la cuenta CCI o CPP correspondiente.
+RF-02: Recepción y validación de aportes obligatorios mediante planillas de cotización de empleadores o aportes de trabajadores independientes en la cuenta CCI o CPP correspondiente.
 
 RF-03: Recepción y validación de aportes voluntarios o de trabajadores independientes en cuentas CCI o CPP según corresponda.
 
@@ -91,7 +91,7 @@ Criterios de aceptación:
 
 Como Gestor de Recaudación y Cobranza, quiero recibir y validar planillas de cotización y aportes obligatorios en las cuentas correspondientes, para registrar las cotizaciones del período.
 Criterios de aceptación:
-- Dado que se envía una planilla de cotización o aporte obligatorio, cuando el sistema valida estructura, datos obligatorios, monto total y estado de cabecera, correspondencia de afiliados y vínculo laboral vigente (`relacion_laboral`) para dependientes CCI o CPP, entonces los registros válidos pasan a estado válido y los inconsistentes quedan rechazados o pendientes de corrección con el detalle del error.
+- Dado que se envía una planilla de cotización o aporte obligatorio, cuando el sistema valida estructura, datos obligatorios, monto total y estado de cabecera, correspondencia de afiliados y vínculo laboral vigente para dependientes CCI o CPP, entonces los registros válidos pasan a estado válido y los inconsistentes quedan rechazados o pendientes de corrección con el detalle del error.
 
 ### HU-04: Recepción y validación de aportes voluntarios e independientes
 
@@ -212,7 +212,7 @@ Flujo Principal:
 
 Flujo Principal (Recepción, Validación y Deducción de Comisiones — `UC-05`, `UC-06`, `UC-07`):
 1. El Empleador envía una planilla con aportes obligatorios (`UC-05`), o el Afiliado / Independiente registra un aporte voluntario o de trabajador independiente en su cuenta CCI o CPP (`UC-06`).
-2. El Sistema valida estructura, datos obligatorios, monto total de cabecera, existencia/compatibilidad de cuenta (CCI o CPP), vínculo laboral vigente (`relacion_laboral` para dependientes) y período.
+2. El Sistema valida estructura, datos obligatorios, monto total de cabecera, existencia/compatibilidad de cuenta (CCI o CPP), vínculo laboral vigente para dependientes y período.
 3. Si el registro presenta inconsistencias de identificación o asignación, el Sistema lo marca como rechazado o pendiente de corrección con el detalle del error (derivándolo al flujo de rezagos `UC-08`).
 4. Si es válido, el Sistema aprueba el registro para el período correspondiente y ejecuta `UC-07` (*Deducir comisiones sobre aportes válidos*, supervisado por el Analista de Operaciones): calcula y descuenta la comisión vigente según las reglas configuradas.
 5. El Sistema registra de forma auditable el monto bruto, la comisión descontada y el monto neto listo para la conversión a cuotas.
