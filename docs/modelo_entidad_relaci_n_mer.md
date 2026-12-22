@@ -328,7 +328,7 @@
 
 ---
 
-## 3. Diagrama Entidad-Relación (Mermaid.js)
+## 3. Diagrama Entidad-Relación 
 
 ```mermaid
 erDiagram
