@@ -6,7 +6,7 @@
 > - **PK:** Clave Primaria (*Primary Key*)  
 > - **FK:** Clave Foránea (*Foreign Key*)  
 > - **Convención de nombres:** Todas las entidades siguen el estándar `snake_case` en singular.  
-> - **Nota de evolución:** La entidad genérica `beneficio` se desagregó en `expediente_pension`, `historial_expediente`, `liquidacion_pension`, `subsidio_cpp` y `prestamo_cpp` para cubrir expedientes, cálculo actuarial, descuentos de ley y prestaciones exclusivas de CPP (`RF-12`, `RF-13`, `RF-15`, `RF-19`, `RNF-02`).
+
 
 ---
 
