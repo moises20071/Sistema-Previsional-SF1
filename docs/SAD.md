@@ -1,8 +1,8 @@
-# Documento de Arquitectura de Software (SAD) — Sistema-Previsional-SF1
+# Documento de Arquitectura de Software (SAD) 
 
 ## 1. Propósito y Alcance Arquitectónico
 
-Este documento describe la arquitectura de software de **Sistema-Previsional-SF1**, utilizando el enfoque del **Modelo C4**  junto con los **Registros de Decisiones de Arquitectura (ADR)** fundamentales del proyecto.
+Este documento describe la arquitectura de software de **Sistema-Previsional-SF1**, junto con los **Registros de Decisiones de Arquitectura (ADR)** fundamentales del proyecto.
 
 La arquitectura toma como línea base:
 - [Contexto y alcance del proyecto](contexto_y_alcance_del_proyecto.md): subsistemas de recaudación y cuotas, valorización diaria NYSE y límites regulatorios, expedientes/prestaciones CPP y motor actuarial/liquidación bajo regímenes mutuamente excluyentes (**CCI** y **CPP**).
