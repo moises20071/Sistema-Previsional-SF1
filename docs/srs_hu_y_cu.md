@@ -301,17 +301,6 @@ Flujos del Módulo (`UC-16` a `UC-20`):
 | RNF-04 | Estructura dividida en capas para facilitar mantenimiento | Transversal a toda la arquitectura del sistema |
 | RNF-05 | Modelo RBAC0 para integridad y seguridad | HU-01 / UC-01, UC-02 |
 
-# Seguridad y Control de Calidad
-
-## Decisión arquitectónica sobre RBAC0 y gestión de sesiones (`RF-01`, `RNF-05`, `HU-01`)
-
-- **Patrón de seguridad aplicado:** **Control de Acceso Basado en Roles estático/fijo en la capa de backend (`RBAC0` por roles fijos)**, combinado con **verificación de estado de cuenta persistente (`usuario.estado`)**, **aislamiento estricto de contexto previsional (`CCI` / `CPP` / `EMPLEADOR`)** y **gestión de sesiones/tokens en backend** (tokens firmados o sesiones en caché/memoria de aplicación con capacidad de revocación al cierre).
-- **Representación en el MER:** La entidad `usuario` mantiene el atributo `rol` (roles fijos predefinidos del dominio) y añade el atributo `estado` (`activo` | `inactivo` | `bloqueado`), prescindiendo deliberadamente de tablas relacionales de `rol`, `permiso`, `usuario_rol`, `rol_permiso` y `sesion`.
-- **Por qué de su uso:**
-  1. **Adecuación a un dominio normado y estable:** Los roles del sistema previsional (`Afiliado CCI/CPP`, `Empleador`, `Gestor de Recaudación y Cobranza`, `Analista de Operaciones`, `Gestor de Fondos CPP`, `Gestor de Inversiones / Cumplimiento`, `Gestor de Beneficios y Pagos` y `Auditor / Administrador`) son fijos y responden a segregación de funciones regulatoria, por lo que no requieren administración dinámica de permisos en base de datos.
-  2. **Simplicidad y mantenibilidad en capas (`RNF-04`):** Centralizar la matriz `rol → permisos` en el backend (middleware/guards de autorización) evita joins repetitivos por cada petición, mantiene los permisos versionados junto al código y facilita pruebas unitarias y de integración deterministas.
-  3. **Integridad operativa y trazabilidad (`UC-02`, `RNF-03`):** El campo `usuario.estado` asegura la validación de sujeto activo en cada autenticación y operación, mientras que las acciones relevantes y cierres de sesión quedan registrados de forma inmutable (*append-only*) en `registro_sistema` (`UC-04`).
-
 # Glosario y Siglas
 
 | Término / Sigla | Definición |
